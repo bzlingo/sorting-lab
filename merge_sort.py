@@ -1,0 +1,1 @@
+def merge_sort(arr): return arr.copy(), 0

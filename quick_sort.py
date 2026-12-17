@@ -1,0 +1,1 @@
+def quick_sort(arr): return arr.copy(), 0
