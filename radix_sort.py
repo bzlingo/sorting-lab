@@ -45,8 +45,7 @@ def counting_sort_digits(arr, exp):
         neg_op[neg_counters[digit]-1] =neg_arr[i]*-1
         neg_counters[digit]-=1
 
-    # print(pos_op)
-    # print(neg_op)
+
     for i in range(neg_size) :
         arr[i]=neg_op[neg_size-1-i]
 
