@@ -65,7 +65,7 @@ def run_tests():
         ("main", [10, 16, 8, 12, 15, 6, 3, 9, 5]),
         ("q3", [50, 70, 20, 90, 40, 30]),
     ]:
-        res, comps = quick_sort(data)
+        res, comps = quick_sort(data,trace=True)
         print(f"  {kind:<10} n={len(data):<4} comps={comps:<7} {res}")
 
     print("\nCounting Sort")
