@@ -1,12 +1,9 @@
 import random
-import sys
 from insertion_sort import insertion_sort
 from merge_sort import merge_sort
 from quick_sort import quick_sort
 from counting_sort import counting_sort
 from radix_sort import radix_sort
-
-sys.setrecursionlimit(2000)
 
 
 def generate_array(kind, n, rng=None):
@@ -64,8 +61,12 @@ def run_tests():
     for kind, data in [
         ("main", [10, 16, 8, 12, 15, 6, 3, 9, 5]),
         ("q3", [50, 70, 20, 90, 40, 30]),
+        ("sorted", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+        ("reversed", [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]),
+        ("random", [38, 27, 43, 3, 9, 82, 10, 15, 64, 51]),
     ]:
-        res, comps = quick_sort(data,trace=True)
+        print(f"  [{kind}]")
+        res, comps = quick_sort(data, trace=True)
         print(f"  {kind:<10} n={len(data):<4} comps={comps:<7} {res}")
 
     print("\nCounting Sort")
@@ -136,14 +137,13 @@ def run_custom_or_generated():
         preview = res if len(res) <= 20 else f"[{res[0]}, ..., {res[-1]}]"
         print(f"  {name:<10} {preview} ({comps} comparisons)")
 
-    if all(x >= 0 for x in arr):
-        if len(arr) <= 20:
-            print("\nCounting Sort")
-            counting_sort(arr)
-            print("\nRadix Sort")
-            radix_sort(arr)
+    if len(arr) > 20:
+        print("\nSkipped Counting/Radix Sort (array size > 20, trace output too long).")
     else:
-        print("\nSkipped Counting/Radix Sort (array contains negative numbers).")
+        print("\nCounting Sort")
+        counting_sort(arr)
+        print("\nRadix Sort")
+        radix_sort(arr)
 
 
 def main():
