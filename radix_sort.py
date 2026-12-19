@@ -1,4 +1,4 @@
-def _count_by_digit(a, exp, lo):
+def count_by_digit(a, exp, lo):
     c = [0] * 10
     for x in a:
         c[((x - lo) // exp) % 10] += 1
