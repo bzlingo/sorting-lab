@@ -140,8 +140,11 @@ def run_custom_or_generated():
     if len(arr) > 20:
         print("\nSkipped Counting/Radix Sort (array size > 20, trace output too long).")
     else:
-        print("\nCounting Sort")
-        counting_sort(arr)
+        if any(x < 0 for x in arr):
+            print("\nSkipped Counting Sort (array contains negative numbers).")
+        else:
+            print("\nCounting Sort")
+            counting_sort(arr)
         print("\nRadix Sort")
         radix_sort(arr)
 
