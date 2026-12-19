@@ -4,13 +4,7 @@ sys.setrecursionlimit(10000)  # sorted / reversed input at n = 1000 recurses ~n 
 
 
 def partition(a, low, high, comps):
-    """The section's partition: pivot = first element a[low].
 
-    i scans right while a[i] <= pivot, j scans left while a[j] > pivot.
-    When both stop and i < j, swap them. When they cross, swap the pivot
-    into position j. Returns j (the pivot's final index).
-    comps is a one-item list used as a shared comparison counter.
-    """
     pivot = a[low]
     i, j = low, high + 1
 
