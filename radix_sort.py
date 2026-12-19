@@ -17,13 +17,14 @@ def radix_sort(arr):
         return []
 
     a = arr.copy()
-    lo = min(a) if min(a) < 0 else 0 
+    min_val = min(a)
+    lo = min_val if min_val < 0 else 0 
     max_val = max(a) - lo            
     exp = 1
     passes = 0
 
     while max_val // exp > 0:
-        a = _count_by_digit(a, exp, lo)
+        a = count_by_digit(a, exp, lo)
         passes += 1
         print(f"pass {passes}: {a}")
         exp *= 10
