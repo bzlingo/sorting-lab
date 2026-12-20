@@ -54,32 +54,7 @@ if __name__ == "__main__":
     run_merge_sort_demo()
 
 
-"""
-merge sort summary
 
-time complexity:
-  - best/average/worst case:    O(n log n)  (theta(n log n))
-  - recurrence:   T(n) = 2T(n/2) + theta(n)
-
-space complexity:
-  - O(n) auxiliary space ; recursion call stack adds O(log n)
-
-notes:
-  - divide and conquer algorithm (splits at mid = n // 2, recursively sorts halves, and merges them)
-  - stable: using left[i] <= right[j] preserves the relative order of equal elements
-  - predictable runtime: unlike quick sort, always O(n log n) regardless of input distribution
-
-when to use merge sort:
-  - you need guaranteed O(n log n) worst-case performance
-  - stability matters (e.g., sorting records by multiple keys)
-  - sorting linked lists or large external/disk-based data where sequential merging works well
-
-when NOT to use merge sort:
-  - memory is very tight and you need true O(1) in-place sorting
-  - small arrays, where simpler algorithms (like insertion sort) or cache-friendly
-    in-place sorts often have lower overhead
-  - nearly sorted data where an adaptive sort (like insertion sort) can finish with fewer operations
-"""
 
 
 
